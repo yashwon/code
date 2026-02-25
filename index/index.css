@@ -1,0 +1,100 @@
+:root {
+  --bg-color: #212121;
+  --text-muted: #646669;
+  --text-main: #d1d0c5;
+  --error-color: #ca4754;
+  --caret-color: #e2b714;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg-color);
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text-muted);
+}
+/* Centering Container */
+.container {
+  max-width:1200px;
+  width: 100%;
+  text-align: center;
+}
+.typing-box {
+  font-size: 32px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  word-break: break-word;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}
+/* Character styling */
+.typing-box span {
+  transition: color 0.1s ease;
+}
+/* Results Styling - Clean and Large */
+.results {
+  display: none;
+  /* Controlled by JS and CSS */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  animation: fadeIn 0.5s ease forwards;
+}
+.results div {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+.results span {
+  font-size: 3rem;
+  color: var(--caret-color);
+  font-weight: bold;
+}
+#input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Custom Caret */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: var(--caret-color);
+  margin-left: -1px;
+  vertical-align: middle;
+  animation: blink 1s infinite;
+}
+.caret.typing {
+  animation: none;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
